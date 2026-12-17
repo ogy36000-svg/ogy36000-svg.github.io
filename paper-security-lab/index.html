@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173329">
+  <meta name="description" content="比较全球纸币、特种纸与烟酒包装，管理技术资料和打样验证。">
+  <meta name="robots" content="noindex, nofollow">
+  <title>特种纸与包装防伪研究工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23173329%27 rx=%275%27/%3E%3Cpath d=%27m5 9 7-4 7 4-7 4zm0 4 7 4 7-4m-14 4 7 4 7-4%27 fill=%27none%27 stroke=%27%23d4eab8%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到研究内容</a>
+  <aside id="sidebar" aria-label="完整目录"></aside>
+  <button type="button" id="overlay" aria-label="关闭目录" hidden></button>
+  <div class="workspace">
+    <header id="top">
+      <div><span id="crumb">研究总览</span></div>
+      <div>
+        <button type="button" class="button" data-act="search">搜索</button>
+        <button type="button" class="button primary" data-act="new">＋ 新增记录</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><p>正在读取研究资料…</p></main>
+    <footer class="site-footer"><span>特种纸与包装防伪研究工作台</span><span id="sync" role="status">正在读取保存状态</span></footer>
+  </div>
+  <nav id="mobile-nav" aria-label="常用页面"></nav>
+  <dialog id="editor" aria-label="编辑研究记录"></dialog>
+  <dialog id="detail" aria-label="研究记录详情"></dialog>
+  <dialog id="search" aria-label="全局搜索"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

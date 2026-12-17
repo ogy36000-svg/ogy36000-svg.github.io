@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>航纪源科技有限公司 - 无人机解决方案专家</title>
+    
+    
+    
+    <link rel="stylesheet" href="assets/css/style.css?v=7">
+    <style>
+        /* Language switcher */
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 12px;
+            padding: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            line-height: 1;
+        }
+        .lang-btn:hover {
+            color: #fff;
+        }
+        .lang-btn.active {
+            background: var(--accent, #00d4ff);
+            color: #0a1628;
+        }
+        @media (max-width: 480px) {
+            .lang-switch {
+                margin-left: 8px;
+            }
+            .lang-btn {
+                padding: 4px 8px;
+                font-size: 11px;
+            }
+        }
+        /* English layout compact mode (longer translations need tighter spacing) */
+        html[lang="en"] .brand-name {
+            font-size: 15px;
+        }
+        html[lang="en"] .nav-link {
+            padding: 10px 14px;
+            font-size: 15px;
+        }
+        html[lang="en"] .nav-phone {
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+        html[lang="en"] .nav-phone svg {
+            width: 15px;
+            height: 15px;
+        }
+        html[lang="en"] .lang-switch {
+            margin-left: 8px;
+        }
+        @media (max-width: 1400px) {
+            html[lang="en"] .brand-name {
+                display: none;
+            }
+        }
+        @media (max-width: 1150px) {
+            html[lang="en"] .nav-link {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+            html[lang="en"] .nav-phone {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+            html[lang="en"] .nav-phone svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+        /* Mobile refinements */
+        @media (max-width: 768px) {
+            .nav-container {
+                height: 80px;
+            }
+            .nav-brand .logo {
+                height: 56px;
+                width: 56px;
+            }
+            .mobile-menu {
+                top: 80px;
+            }
+            .hero {
+                min-height: 600px;
+            }
+            .hero-title {
+                font-size: 30px;
+            }
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            .section {
+                padding: 60px 20px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+        }
+        @media (max-width: 380px) {
+            .brand-name {
+                display: none !important;
+            }
+            .nav-phone {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="website_assets/logo.jpg" alt="航纪源科技" class="logo">
+                <span class="brand-name">航纪源科技有限公司</span>
+                <div class="lang-switch" id="langSwitch" aria-label="语言切换">
+                    <button class="lang-btn active" data-lang="zh" type="button">中</button>
+                    <button class="lang-btn" data-lang="en" type="button">EN</button>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-page="home">首页</a></li>
+                <li><a href="#plant-protection" class="nav-link" data-page="plant-protection">植保机</a></li>
+                <li><a href="#fpv" class="nav-link" data-page="fpv">FPV整机</a></li>
+                <li><a href="#fpv-parts" class="nav-link" data-page="fpv-parts">FPV零部件</a></li>
+                <li><a href="#solution" class="nav-link" data-page="solution">智慧云航</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact">联系我们</a></li>
+            </ul>
+            <div class="nav-phone copyable" onclick="copyToClipboard('+8615625259812')" title="点击复制电话">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>+86 15625259812</span>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" data-page="home">首页</a>
+        <a href="#plant-protection" data-page="plant-protection">植保机</a>
+        <a href="#fpv" data-page="fpv">FPV整机</a>
+        <a href="#fpv-parts" data-page="fpv-parts">FPV零部件</a>
+        <a href="#solution" data-page="solution">智慧云航</a>
+        <a href="#contact" data-page="contact">联系我们</a>
+    </div>
+
+    <!-- Home Page -->
+    <div class="page-section active" id="page-home">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-bg">
+                <div class="hero-slide active" style="background-image: url('website_assets/home/t100s-hero-1.jpg')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/home/fpv-1.jpg')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/home/hero-cloud.jpg')"></div>
+            </div>
+            <div class="hero-content">
+                <span class="hero-badge">无人机解决方案专家</span>
+                <h1 class="hero-title">开启智慧航测<span>新纪元</span></h1>
+                <p class="hero-subtitle">专注于植保无人机、FPV无人机及智慧云航解决方案，<br>为农业现代化与行业发展提供专业技术支持</p>
+                <div class="hero-buttons">
+                    <a href="#plant-protection" class="btn btn-primary" data-page="plant-protection">
+                        了解更多
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary" data-page="contact">联系我们</a>
+                </div>
+            </div>
+            <div class="hero-dots">
+                <span class="hero-dot active" data-slide="0"></span>
+                <span class="hero-dot" data-slide="1"></span>
+                <span class="hero-dot" data-slide="2"></span>
+            </div>
+            <a href="#business" class="hero-scroll">
+                <span>向下滚动</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </a>
+        </section>
+
+        <!-- Business Overview -->
+        <section class="section" id="business">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">核心业务</span>
+                    <h2 class="section-title">三大业务板块</h2>
+                    <p class="section-desc">涵盖植保无人机、FPV无人机及智慧云航平台的全方位解决方案</p>
+                </div>
+                <div class="business-grid">
+                    <div class="business-card fade-in" data-page="plant-protection">
+                        <div class="business-card-image">
+                            <img src="website_assets/business/t100s-spray-1.jpg" alt="植保无人机">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">植保机业务</h3>
+                            <p class="business-card-desc">基于大疆T100S旗舰级农业无人机，提供喷洒、播撒、吊运等多场景解决方案，助力农业现代化生产。</p>
+                            <span class="business-card-link">
+                                了解详情
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in" data-page="fpv">
+                        <div class="business-card-image">
+                            <img src="website_assets/business/business-fpv.jpg" alt="FPV无人机">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">FPV业务</h3>
+                            <p class="business-card-desc">提供FPV整机及全系列零部件产品，涵盖RTF到手飞无人机、穿越机配件等，满足专业玩家需求。</p>
+                            <span class="business-card-link">
+                                了解详情
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in" data-page="solution">
+                        <div class="business-card-image">
+                            <img src="website_assets/business/business-cloud.jpg" alt="智慧云航">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">智慧云航</h3>
+                            <p class="business-card-desc">AI Sky Platform智慧云航平台，融合云计算、数据网络与无人机系统，打造智能化航测解决方案。</p>
+                            <span class="business-card-link">
+                                了解详情
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Bridge -->
+        <section class="section service-bridge-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">服务承诺</span>
+                    <h2 class="section-title">为什么选择航纪源</h2>
+                    <p class="section-desc">从设备选型到售后支持，我们提供全链路专业服务</p>
+                </div>
+                <div class="service-bridge-grid">
+                    <div class="service-bridge-card fade-in">
+                        <div class="service-bridge-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="M9 12l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3>正品保障</h3>
+                        <p>大疆官方授权渠道，原厂设备与配件，品质可溯源</p>
+                    </div>
+                    <div class="service-bridge-card fade-in">
+                        <div class="service-bridge-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>专业团队</h3>
+                        <p>资深飞手与工程师团队，提供技术培训与作业指导</p>
+                    </div>
+                    <div class="service-bridge-card fade-in">
+                        <div class="service-bridge-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>定制方案</h3>
+                        <p>根据作业场景与预算，量身定制无人机解决方案</p>
+                    </div>
+                    <div class="service-bridge-card fade-in">
+                        <div class="service-bridge-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            </svg>
+                        </div>
+                        <h3>售后无忧</h3>
+                        <p>完善的维修、保养与配件供应体系，快速响应</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section-wave">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="bridgeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#0a1628" />
+                            <stop offset="100%" stop-color="#1e3a5f" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#bridgeGradient)" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Company Intro -->
+        <section class="section company-intro-section">
+            <div class="container">
+                <div class="company-intro">
+                    <div class="company-intro-brand fade-in">
+                        <img src="website_assets/logo.jpg" alt="航纪源科技" class="company-intro-logo">
+                        <h2 class="company-intro-title">航纪源科技有限公司</h2>
+                        <p class="company-intro-subtitle">专注于无人机技术应用与服务的科技企业</p>
+                    </div>
+                    <div class="company-intro-content fade-in">
+                        <p class="company-intro-desc">我们整合植保无人机、FPV无人机及智慧云航平台三大核心业务，致力于为农业现代化和行业发展提供创新解决方案，为客户提供从设备供应、技术支持到整体解决方案的全方位服务。</p>
+                        <div class="company-intro-features">
+                            <div class="company-intro-feature">
+                                <div class="company-intro-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                </div>
+                                <span>专业技术支持</span>
+                            </div>
+                            <div class="company-intro-feature">
+                                <div class="company-intro-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                        <polyline points="2 17 12 22 22 17"></polyline>
+                                        <polyline points="2 12 12 17 22 12"></polyline>
+                                    </svg>
+                                </div>
+                                <span>品质保障</span>
+                            </div>
+                            <div class="company-intro-feature">
+                                <div class="company-intro-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                    </svg>
+                                </div>
+                                <span>全方位服务</span>
+                            </div>
+                            <div class="company-intro-feature">
+                                <div class="company-intro-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                </div>
+                                <span>创新解决方案</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- T100S Core Capabilities Bridge -->
+        <section class="section t100s-bridge-section">
+            <div class="t100s-bridge-wave-top">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="t100sWaveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#0a1628" />
+                            <stop offset="100%" stop-color="#0f1f35" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#t100sWaveGradient)" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path>
+                </svg>
+            </div>
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">核心能力</span>
+                    <h2 class="section-title">大疆 T100S 一机全场景</h2>
+                    <p class="section-desc">旗舰级农业无人机，集喷洒、播撒、吊运与安全感知于一体，满足现代农业多元作业需求</p>
+                </div>
+                <div class="t100s-bridge-grid">
+                    <div class="t100s-bridge-card fade-in">
+                        <div class="t100s-bridge-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <path d="M12 2.69l5.74 5.88-5.74 5.88-5.74-5.88L12 2.69M12 22a9.98 9.98 0 0 1-8.66-5H20.66A9.98 9.98 0 0 1 12 22z"></path>
+                            </svg>
+                        </div>
+                        <h3>智能喷洒系统</h3>
+                        <p>85L 大容量药箱，双喷头变量喷洒，作业均匀、省药高效</p>
+                    </div>
+                    <div class="t100s-bridge-card fade-in">
+                        <div class="t100s-bridge-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 6v6l4 2"></path>
+                            </svg>
+                        </div>
+                        <h3>精准播撒系统</h3>
+                        <p>大容量播撒箱，支持颗粒肥料与种子，均匀播撒不卡料</p>
+                    </div>
+                    <div class="t100s-bridge-card fade-in">
+                        <div class="t100s-bridge-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path>
+                                <polygon points="12 15 17 21 7 21 12 15"></polygon>
+                            </svg>
+                        </div>
+                        <h3>重载吊运能力</h3>
+                        <p>95kg 额定吊运载重，适配山地、果园等复杂场景物资运输</p>
+                    </div>
+                    <div class="t100s-bridge-card fade-in">
+                        <div class="t100s-bridge-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="M9 12l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3>全方位安全感知</h3>
+                        <p>激光雷达与视觉融合避障，前后左右全向感知，飞行更安心</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Product -->
+        <section class="section featured-product-section">
+            <div class="container">
+                <div class="section-header fade-in featured-product-header">
+                    <span class="section-label">旗舰产品</span>
+                    <h2 class="section-title">明星产品推荐</h2>
+                    <p class="section-desc">精选行业领先的无人机产品与解决方案，覆盖农业、工业及智能化管理多场景</p>
+                </div>
+                <div class="products-showcase">
+                    <div class="product-main fade-in">
+                        <span class="product-badge">旗舰新品</span>
+                        <a href="#plant-protection" class="product-image-link" data-page="plant-protection" aria-label="查看大疆T100S详情">
+                            <img src="website_assets/products/t100s-model.jpg" alt="大疆T100S">
+                            <span class="product-image-hint">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                                查看详情
+                            </span>
+                        </a>
+                    </div>
+                    <div class="product-info fade-in">
+                        <span class="product-tag">农业无人机</span>
+                        <h2 class="product-title">大疆 T100S<br>农业无人飞机</h2>
+                        <p class="product-subtitle">全能高手，安全无忧 | 一机全场景，旗舰硬实力</p>
+                        <div class="product-features">
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>95kg 吊运载重</h4>
+                                    <p>强劲动力系统</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>10m/s 电线全保</h4>
+                                    <p>全方位安全防护</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>85L 喷洒容量</h4>
+                                    <p>高效作业能力</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>边飞边散热</h4>
+                                    <p>DB2122智能电池</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#plant-protection" class="btn btn-primary" data-page="plant-protection">
+                            查看详情
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FPV 整机 Showcase -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="products-showcase">
+                    <div class="product-info fade-in">
+                        <span class="product-tag">工业级无人机</span>
+                        <h2 class="product-title">FPV整机</h2>
+                        <p class="product-subtitle">ARC 系列工业级重载无人机平台，8" 至 15" 多规格可选</p>
+                        <div class="product-features">
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>8" - 15" 多规格</h4>
+                                    <p>覆盖从轻载到重载全场景</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>最大载重 10-13kg</h4>
+                                    <p>工业级重载作业能力</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>RTF 到手飞</h4>
+                                    <p>快速部署，即买即用</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>折叠旗舰架构</h4>
+                                    <p>紧凑便携，快速展开</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#fpv" class="btn btn-primary" data-page="fpv">
+                            详细查看
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="product-main fade-in">
+                        <span class="product-badge">工业级平台</span>
+                        <a href="#fpv" class="product-image-link" data-page="fpv" aria-label="查看FPV整机详情">
+                            <img src="website_assets/fpv-catalog/fpv-drone-arc-15-inch.png" alt="FPV整机 ARC 15英寸">
+                            <span class="product-image-hint">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                                查看详情
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FPV 零部件 Showcase -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="products-showcase">
+                    <div class="product-main fade-in">
+                        <span class="product-badge">全系列配套</span>
+                        <a href="#fpv-parts" class="product-image-link" data-page="fpv-parts" aria-label="查看FPV零部件详情">
+                            <img src="website_assets/fpv-catalog/fpv-power-combos.png" alt="FPV零部件动力套装">
+                            <span class="product-image-hint">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                                查看详情
+                            </span>
+                        </a>
+                    </div>
+                    <div class="product-info fade-in">
+                        <span class="product-tag">核心零部件</span>
+                        <h2 class="product-title">FPV零部件</h2>
+                        <p class="product-subtitle">飞控、电调、电机、动力套装等全系列零部件</p>
+                        <div class="product-features">
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>BX-F7 / BX-F405 飞控</h4>
+                                    <p>工业级8S飞控系统</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>AM32 电调系列</h4>
+                                    <p>60A - 120A 高压电调</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>重载电机系列</h4>
+                                    <p>2810/3115/4215/4720 型号</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>动力套装</h4>
+                                    <p>预配置飞控+电调+电机</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#fpv-parts" class="btn btn-primary" data-page="fpv-parts">
+                            详细查看
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 智慧云航 Showcase -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="products-showcase">
+                    <div class="product-info fade-in">
+                        <span class="product-tag">无人机云平台</span>
+                        <h2 class="product-title">智慧云航</h2>
+                        <p class="product-subtitle">AI Sky Platform 融合云计算、数据网络与无人机系统</p>
+                        <div class="product-features">
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>智能航线规划</h4>
+                                    <p>AI算法三维航线自动规划</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>实时数据监控</h4>
+                                    <p>飞行状态实时回传可视化</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>云端数据处理</h4>
+                                    <p>自动拼接，AI智能分析</p>
+                                </div>
+                            </div>
+                            <div class="product-feature">
+                                <div class="product-feature-text">
+                                    <h4>多机协同调度</h4>
+                                    <p>智能分配作业区域</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#solution" class="btn btn-primary" data-page="solution">
+                            详细查看
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="product-main fade-in">
+                        <span class="product-badge">AI Sky Platform</span>
+                        <a href="#solution" class="product-image-link" data-page="solution" aria-label="查看智慧云航详情">
+                            <img src="website_assets/solutions/flighthub-dashboard.jpg" alt="智慧云航">
+                            <span class="product-image-hint">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                                查看详情
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Business -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="coming-soon fade-in">
+                    <h3>即将推出：吊运业务</h3>
+                    <p>基于T100S强大的95kg吊运载重能力，我们即将推出无人机吊运服务，敬请期待</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Plant Protection Page -->
+    <div class="page-section" id="page-plant-protection">
+        <section class="t100s-hero">
+            <div class="hero-bg">
+                <div class="hero-slide active" style="background-image: url('website_assets/t100s/t100s-official-1.jpg')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/t100s/t100s-official-2.jpg')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/t100s/t100s-spread-3.jpg')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/t100s/t100s-lift-2.jpg')"></div>
+            </div>
+            <div class="container">
+                <span class="section-label">植保机业务</span>
+                <h1 class="hero-title">大疆 T100S 农业无人飞机</h1>
+                <p class="hero-subtitle">全能高手，安全无忧<br>一机全场景，旗舰硬实力</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">核心优势</span>
+                    <h2 class="section-title">重新定义农业无人机</h2>
+                    <p class="section-desc">T100S 定义农业无人机中的"六边形战士"<br>稳定、效率、智能、安全、多场景、性价比全面提升</p>
+                </div>
+                <div class="business-grid">
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/t100s/t100s-official-5.jpg" alt="喷洒作业">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">喷洒作业</h3>
+                            <p class="business-card-desc">85升大容量药箱，40L/min大流量，雾滴最细至10微米，叶背覆盖率提升50%，喷洒效率大幅提升。</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/t100s/t100s-spread-3.jpg" alt="播撒作业">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">播撒作业</h3>
+                            <p class="business-card-desc">126升超大容积，90kg播撒载重，400kg/min超大流量，支持多种物料精准播撒。</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/t100s/t100s-lift-2.jpg" alt="吊运作业">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">吊运作业</h3>
+                            <p class="business-card-desc">95kg最大吊运载重，满载垂直升降速度4m/s，全新货物避障算法与自动消摆功能。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">安全系统</span>
+                    <h2 class="section-title">让安全，更周全</h2>
+                    <p class="section-desc">全新升级的安全系统，为飞行作业提供全方位保障</p>
+                </div>
+                <div class="business-grid">
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/t100s/t100s-safety-5.jpg" alt="256线激光雷达">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">256线激光雷达</h3>
+                            <p class="business-card-desc">点云密度提升153%，对细小障碍物探测距离提升5倍，电线避障更精准。</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/t100s/t100s-radar.jpg" alt="毫米波雷达">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">毫米波雷达</h3>
+                            <p class="business-card-desc">收发天线数量提升130%，点云密度25万点/秒，无惧雨雾，全天候保障。</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/t100s/t100s-safety-7.jpg" alt="四目鱼眼视觉系统">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">四目鱼眼视觉系统</h3>
+                            <p class="business-card-desc">顶部三颗摄像头+FPV低光全彩相机，水平360度行人车辆检测。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">技术参数</span>
+                    <h2 class="section-title">详细规格</h2>
+                </div>
+                <table class="specs-table fade-in">
+                    <thead>
+                        <tr>
+                            <th>参数项目</th>
+                            <th>规格数据</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>空机重量（含电池）</td>
+                            <td>57kg（标配两喷头 + 85L药箱 + DB2212电池）</td>
+                        </tr>
+                        <tr>
+                            <td>最大起飞重量</td>
+                            <td>149.9kg（装配播撒系统/吊运系统）</td>
+                        </tr>
+                        <tr>
+                            <td>最大轴距（对角线）</td>
+                            <td>2415mm</td>
+                        </tr>
+                        <tr>
+                            <td>外形尺寸</td>
+                            <td>机臂展开：3190mm × 3570mm × 934mm</td>
+                        </tr>
+                        <tr>
+                            <td>水箱容积</td>
+                            <td>85L</td>
+                        </tr>
+                        <tr>
+                            <td>最大喷洒流量</td>
+                            <td>40L/min（标配2喷），50L/min（选配4喷）</td>
+                        </tr>
+                        <tr>
+                            <td>播撒器容积</td>
+                            <td>126L</td>
+                        </tr>
+                        <tr>
+                            <td>最大排料量</td>
+                            <td>400kg/min</td>
+                        </tr>
+                        <tr>
+                            <td>吊运载荷</td>
+                            <td>95kg</td>
+                        </tr>
+                        <tr>
+                            <td>最大可承受风速</td>
+                            <td>6m/s</td>
+                        </tr>
+                        <tr>
+                            <td>工作环境温度</td>
+                            <td>0℃至40℃</td>
+                        </tr>
+                        <tr>
+                            <td>有效避障绕行速度</td>
+                            <td>≤13.8m/s</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-number">13.8</div>
+                    <div class="stat-label">m/s 避障速度</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">85L</div>
+                    <div class="stat-label">药箱容量</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">126L</div>
+                    <div class="stat-label">播撒容积</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">2415</div>
+                    <div class="stat-label">mm 最大轴距</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FPV Page -->
+    <div class="page-section" id="page-fpv">
+        <section class="fpv-hero">
+            <div class="hero-bg">
+                <div class="hero-slide active" style="background-image: url('website_assets/fpv-catalog/catalog-cover-2026.png')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/fpv-catalog/fpv-drone-arc-15-inch.png')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/fpv-catalog/arc-13-inch.png')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/fpv-catalog/arc-8-inch.png')"></div>
+            </div>
+            <div class="container">
+                <span class="section-label">FPV整机</span>
+                <h1 class="hero-title">FPV无人机产品</h1>
+                <p class="hero-subtitle">RTF到手飞系列 & 穿越机组装配件</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="fpv-categories fade-in">
+                    <button class="fpv-category-btn active" data-category="all">全部产品</button>
+                    <button class="fpv-category-btn" data-category="rtf">RTF无人机</button>
+                    <button class="fpv-category-btn" data-category="racing">穿越机</button>
+                    <button class="fpv-category-btn" data-category="cinema">航拍机</button>
+                </div>
+                <div class="fpv-products-grid">
+                    <div class="fpv-product-card fade-in" data-category="rtf">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/arc-8-inch.png" alt="ARC 8英寸" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">RTF到手飞</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">ARC 8" Agile Commercial Platform</h3>
+                            <p class="fpv-product-desc">灵活商用平台，367mm 轴距，6S 动力系统，空载续航 30 分钟</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="rtf">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/arc-10-inch.png" alt="ARC 10英寸" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">RTF到手飞</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">ARC 10" Standard Heavy-Duty Workhorse</h3>
+                            <p class="fpv-product-desc">标准重载主力，427mm 轴距，额定载重 3.5kg，极速 145km/h</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="racing">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/arc-13-inch.png" alt="ARC 13英寸" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">穿越机</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">ARC 13" High-Efficiency Heavy-Lifter</h3>
+                            <p class="fpv-product-desc">高效重载提升者，598mm 轴距，8S 动力，额定载重 6kg</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="cinema">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/fpv-drone-arc-15-inch.png" alt="ARC 15英寸" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">航拍机</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">ARC 15" Industrial Heavy-Lift Workhorse</h3>
+                            <p class="fpv-product-desc">工业级重载主力，677mm 轴距，额定载重 8kg，空载续航 40 分钟</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">FPV零部件</span>
+                    <h2 class="section-title">全系列零部件支持</h2>
+                    <p class="section-desc">点击查看FPV全系列零部件产品</p>
+                </div>
+                <div style="text-align: center;">
+                    <a href="#fpv-parts" class="btn btn-primary" data-page="fpv-parts">
+                        浏览FPV零部件
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FPV Parts Page -->
+    <div class="page-section" id="page-fpv-parts">
+        <section class="fpv-parts-hero">
+            <div class="container">
+                <span class="section-label">FPV零部件</span>
+                <h1 class="hero-title">FPV全系列零部件</h1>
+                <p class="hero-subtitle">飞行类 | 影像类 | 图传类 | 遥控类 | 机身类 | 电池类 | 充电器类 | 配件类</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="fpv-categories fade-in">
+                    <button class="fpv-category-btn active" data-category="all">全部</button>
+                    <button class="fpv-category-btn" data-category="fc">飞控系统</button>
+                    <button class="fpv-category-btn" data-category="esc">电调系统</button>
+                    <button class="fpv-category-btn" data-category="motor">电机系统</button>
+                    <button class="fpv-category-btn" data-category="combo">动力套装</button>
+                </div>
+                <div class="fpv-products-grid">
+                    <div class="fpv-product-card fade-in" data-category="fc">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/bx-f7-flight-controller.png" alt="BX-F7飞控" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">飞控系统</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">BX-F7 Intelligent Flight Controller</h3>
+                            <p class="fpv-product-desc">工业级 8S 飞控，双路高压 BEC，免焊快速部署，AERO 自研工程保障极致可靠性</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="fc">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/flight-controller-bx-f405.png" alt="BX-F405飞控" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">飞控系统</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">BX-F405 Flight Controller</h3>
+                            <p class="fpv-product-desc">可靠的主力飞控，稳固 8S 电源设计，双路优质 BEC，AERO 自研工程</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="esc">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/esc-power-distribution.png" alt="BX-80A 12S电调" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">电调系统</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">BX-80A 12S AM32 Single ESC</h3>
+                            <p class="fpv-product-desc">12S 高压分散式重载架构，分散热管理，集成重型 PDB</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="esc">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/esc-am32-4in1.png" alt="AM32 4-in-1 ESC" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">电调系统</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">AM32 4-in-1 ESC Series</h3>
+                            <p class="fpv-product-desc">搭载 AM32 120MHz AT32 MCU，支持最高 8S 高压，BX60A/BX80A/BX120A 可选</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="esc">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/esc-bx-series-matrix.png" alt="BX Series BLHeli-S ESC" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">电调系统</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">BX Series BLHeli-S ESC Matrix</h3>
+                            <p class="fpv-product-desc">成熟 BLHeli-S 架构，60A-120A 大电流扩展，通用飞控栈匹配</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="motor">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/motor-series.png" alt="Heavy-Lift Motor Series" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">电机系统</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">High-Performance Heavy-Lift Motor Series</h3>
+                            <p class="fpv-product-desc">2810/3115/4215/4720 工业级重载电机，与 AERO 电调无缝协同，经过严格推力测试</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="combo">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/fpv-power-combos.png" alt="Propulsion Ecosystem" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">动力套装</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">Heavy-Lift Propulsion Ecosystem</h3>
+                            <p class="fpv-product-desc">重载动力生态快速选型指南，飞控+电调+电机预配置，8"/10"/13"/15" 平台全覆盖</p>
+                        </div>
+                    </div>
+                    <div class="fpv-product-card fade-in" data-category="combo">
+                        <div class="fpv-product-image">
+                            <img src="website_assets/fpv-catalog/flight-stack-architecture.png" alt="Intelligent Flight Stack" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="fpv-product-category">动力套装</span>
+                        </div>
+                        <div class="fpv-product-content">
+                            <h3 class="fpv-product-title">Intelligent Flight Stack Architecture</h3>
+                            <p class="fpv-product-desc">智能飞控栈架构，飞控与 AM32 电调无缝集成，单线连接，免焊快速部署</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Solution Page -->
+    <div class="page-section" id="page-solution">
+        <section class="solution-hero">
+            <div class="hero-bg">
+                <div class="hero-slide active" style="background-image: url('website_assets/solutions/solution-hero-1.jpg')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/solutions/solution-hero-2.jpg')"></div>
+                <div class="hero-slide" style="background-image: url('website_assets/solutions/solution-hero-3.jpg')"></div>
+            </div>
+            <div class="container">
+                <span class="section-label">智慧云航</span>
+                <h2 class="hero-title">AI Sky Platform</h2>
+                <p class="hero-subtitle">航纪源科技自主研发的无人机综合管理平台<br>融合云计算、大数据网络与无人机系统，打造智能化航测解决方案</p>
+            </div>
+        </section>
+
+        <section class="solution-architecture">
+            <div class="container">
+                <div class="section-header fade-in" style="margin-bottom: 50px;">
+                    <span class="section-label">云-网-端架构</span>
+                    <h2 class="section-title" style="font-size: 36px;">构建低空智联网体系</h2>
+                    <p class="section-desc">云计算中心、数据网络与无人机系统深度协同，实现智能决策到精准执行的一体化闭环</p>
+                </div>
+                <div class="architecture-grid">
+                    <div class="architecture-card fade-in">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #00D4FF 0%, #00A8CC 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(0,212,255,0.3);">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="architecture-title">云计算中心</h3>
+                        <p class="architecture-desc">基于云端算力，提供航线规划、数据处理、飞行监控等核心服务支持</p>
+                    </div>
+                    <div class="architecture-card fade-in">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(102,126,234,0.3);">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3 class="architecture-title">数据网络</h3>
+                        <p class="architecture-desc">5G/4G实时图传，RTK精准定位，数据安全加密传输</p>
+                    </div>
+                    <div class="architecture-card fade-in">
+                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(240,147,251,0.3);">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <h3 class="architecture-title">无人机系统</h3>
+                        <p class="architecture-desc">多机型适配，智能避障，自主飞行，全场景作业能力</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%); padding: 50px 40px;">
+            <div class="container">
+                <div class="section-header fade-in" style="margin-bottom: 60px;">
+                    <span class="section-label">数据流转</span>
+                    <h2 class="section-title">云-网-端一体化协同</h2>
+                    <p class="section-desc">从云端智能决策到终端精准执行，数据无缝流转，业务高效协同</p>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <div style="text-align: center; padding: 30px; background: var(--white); border-radius: 20px; box-shadow: 0 10px 40px rgba(10,22,40,0.08); min-width: 180px; position: relative;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #00D4FF 0%, #00A8CC 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(0,212,255,0.25);">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+                        </div>
+                        <h4 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">云计算中心</h4>
+                        <p style="font-size: 13px; color: var(--text-light);">AI决策与数据处理</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+                        <div style="width: 40px; height: 2px; background: linear-gradient(90deg, #00D4FF, #667eea); position: relative; overflow: hidden;">
+                            <div style="width: 12px; height: 2px; background: #fff; position: absolute; top: 0; animation: dataFlow 1.5s linear infinite;"></div>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                    <div style="text-align: center; padding: 30px; background: var(--white); border-radius: 20px; box-shadow: 0 10px 40px rgba(10,22,40,0.08); min-width: 180px;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(102,126,234,0.25);">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                        </div>
+                        <h4 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">数据网络</h4>
+                        <p style="font-size: 13px; color: var(--text-light);">5G/RTK实时传输</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+                        <div style="width: 40px; height: 2px; background: linear-gradient(90deg, #667eea, #f093fb); position: relative; overflow: hidden;">
+                            <div style="width: 12px; height: 2px; background: #fff; position: absolute; top: 0; animation: dataFlow 1.5s linear infinite;"></div>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                    <div style="text-align: center; padding: 30px; background: var(--white); border-radius: 20px; box-shadow: 0 10px 40px rgba(10,22,40,0.08); min-width: 180px;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(240,147,251,0.25);">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </div>
+                        <h4 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">无人机系统</h4>
+                        <p style="font-size: 13px; color: var(--text-light);">精准执行作业任务</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+                        <div style="width: 40px; height: 2px; background: linear-gradient(90deg, #f093fb, #43e97b); position: relative; overflow: hidden;">
+                            <div style="width: 12px; height: 2px; background: #fff; position: absolute; top: 0; animation: dataFlow 1.5s linear infinite;"></div>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f093fb" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                    <div style="text-align: center; padding: 30px; background: var(--white); border-radius: 20px; box-shadow: 0 10px 40px rgba(10,22,40,0.08); min-width: 180px;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(67,233,123,0.25);">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                        </div>
+                        <h4 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">作业现场</h4>
+                        <p style="font-size: 13px; color: var(--text-light);">数据采集与反馈</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section" style="position: relative; overflow: hidden; padding: 80px 40px;">
+            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%2300D4FF\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E'); opacity: 0.6;"></div>
+            <div class="container" style="position: relative; z-index: 1;">
+                <div class="section-header fade-in">
+                    <span class="section-label">核心功能</span>
+                    <h2 class="section-title">平台能力</h2>
+                    <p class="section-desc">全栈式无人机云平台能力，覆盖从航线规划到数据分析的完整作业链路</p>
+                </div>
+                <div class="business-grid platform-capabilities-grid">
+                    <div class="business-card fade-in">
+                        <div class="business-card-content" style="text-align: center; padding: 40px;">
+                            <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #00D4FF 0%, #00A8CC 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(0,212,255,0.3);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                    <polygon points="1 6 1 22 8 18 16 22 21 18 21 2 16 6 8 2 1 6"></polygon>
+                                    <line x1="8" y1="2" x2="8" y2="18"></line>
+                                    <line x1="16" y1="6" x2="16" y2="22"></line>
+                                </svg>
+                            </div>
+                            <h3 class="business-card-title">智能航线规划</h3>
+                            <p class="business-card-desc">基于AI算法的三维航线自动规划，支持复杂地形仿地飞行，一键生成最优作业路径，节省80%规划时间</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-content" style="text-align: center; padding: 40px;">
+                            <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(67,233,123,0.3);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <h3 class="business-card-title">实时数据监控</h3>
+                            <p class="business-card-desc">飞行状态实时回传，数据可视化大屏，多机协同监控，作业进度一目了然，异常情况即时告警</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-content" style="text-align: center; padding: 40px;">
+                            <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(250,112,154,0.3);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                            </div>
+                            <h3 class="business-card-title">云端数据处理</h3>
+                            <p class="business-card-desc">航测数据自动拼接，AI智能分析，点云建模，快速生成专业作业报告，支持多格式导出</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-content" style="text-align: center; padding: 40px;">
+                            <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(102,126,234,0.3);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                            </div>
+                            <h3 class="business-card-title">多机协同调度</h3>
+                            <p class="business-card-desc">支持多架无人机任务协同，智能分配作业区域，实时避碰协调，大幅提升编队作业效率</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: linear-gradient(135deg, #0A1628 0%, #1E3A5F 100%); color: #fff; padding: 80px 40px;">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label" style="color: #00D4FF;">技术优势</span>
+                    <h2 class="section-title" style="color: #fff;">为什么选择智慧云航</h2>
+                    <p class="section-desc" style="color: rgba(255,255,255,0.8);">融合云计算、边缘计算与终端感知，构建完整的低空智联网体系</p>
+                </div>
+                <div class="business-grid">
+                    <div class="business-card fade-in" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <div class="business-card-content" style="text-align: center; padding: 40px;">
+                            <div style="font-size: 36px; font-weight: 700; color: #00D4FF; margin-bottom: 8px;">20km+</div>
+                            <h3 class="business-card-title" style="color: #fff;">超视距作业</h3>
+                            <p class="business-card-desc" style="color: rgba(255,255,255,0.7);">支持20公里以上超视距作业距离，覆盖更大范围</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <div class="business-card-content" style="text-align: center; padding: 40px;">
+                            <div style="font-size: 36px; font-weight: 700; color: #00D4FF; margin-bottom: 8px;">99.9%</div>
+                            <h3 class="business-card-title" style="color: #fff;">数据可靠性</h3>
+                            <p class="business-card-desc" style="color: rgba(255,255,255,0.7);">云端多副本存储，数据安全加密，保障业务连续性</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <div class="business-card-content" style="text-align: center; padding: 40px;">
+                            <div style="font-size: 36px; font-weight: 700; color: #00D4FF; margin-bottom: 8px;">&lt;100ms</div>
+                            <h3 class="business-card-title" style="color: #fff;">低延迟传输</h3>
+                            <p class="business-card-desc" style="color: rgba(255,255,255,0.7);">5G网络加持，端到端延迟低于100毫秒，实时操控</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark" style="padding: 80px 40px;">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">应用场景</span>
+                    <h2 class="section-title">行业解决方案</h2>
+                </div>
+                <div class="business-grid">
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/solutions/solution-agriculture.jpg" alt="农业植保">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">智慧农业</h3>
+                            <p class="business-card-desc">精准农业管理，作物健康监测，智能植保作业</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/solutions/solution-mapping.jpg" alt="地理测绘">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">地理测绘</h3>
+                            <p class="business-card-desc">高精度地形测绘，三维建模，国土资源调查</p>
+                        </div>
+                    </div>
+                    <div class="business-card fade-in">
+                        <div class="business-card-image">
+                            <img src="website_assets/solutions/solution-rescue.jpg" alt="应急救援">
+                            <div class="business-card-overlay"></div>
+                        </div>
+                        <div class="business-card-content">
+                            <h3 class="business-card-title">应急救援</h3>
+                            <p class="business-card-desc">快速响应，实时搜救，灾害评估</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div class="page-section" id="page-contact">
+        <section class="contact-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-label">联系我们</span>
+                    <h2 class="section-title">期待与您合作</h2>
+                    <p class="section-desc">如果您对我们的产品或服务有任何疑问，欢迎随时联系我们</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info fade-in">
+                        <div style="margin-bottom: 20px;">
+                            <img src="website_assets/logo.jpg" alt="航纪源科技" style="width: 100px; height: 100px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                        </div>
+                        <h3>联系方式</h3>
+                        <p>航纪源科技有限公司专注于无人机技术应用与服务，为客户提供专业解决方案。</p>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>手机 / WhatsApp</h4>
+                                <p class="copyable" onclick="copyToClipboard('+8615625259812')">+86 15625259812</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1 .9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>电子邮箱</h4>
+                                <p class="copyable" onclick="copyToClipboard('amonyyang@gmail.com')">amonyyang@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"></path>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>官方网站</h4>
+                                <p><a href="https://www.aero-era.cn" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">www.aero-era.cn</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>公司地址</h4>
+                                <p>广州市白云区钟落潭镇广从九路1038号3栋3416-4室</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>工作时间</h4>
+                                <p>周一至周五 9:00-18:00</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-qr-section">
+                            <h4 style="color: #fff; margin: 24px 0 16px; font-size: 16px;">扫码关注 / 联系</h4>
+                            <div class="contact-qr-grid">
+                                <div class="contact-qr-item">
+                                    <img src="website_assets/qr-whatsapp.png" alt="WhatsApp">
+                                    <span>WhatsApp</span>
+                                </div>
+                                <div class="contact-qr-item">
+                                    <img src="website_assets/qr-youtube.png" alt="YouTube">
+                                    <span>YouTube</span>
+                                </div>
+                                <div class="contact-qr-item">
+                                    <img src="website_assets/qr-instagram.png" alt="Instagram">
+                                    <span>Instagram</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form fade-in">
+                        <h3>在线咨询</h3>
+                        <form id="contactForm" onsubmit="handleSubmit(event)">
+                            <div class="form-group">
+                                <label>您的姓名</label>
+                                <input type="text" name="name" placeholder="请输入您的姓名" required>
+                            </div>
+                            <div class="form-group">
+                                <label>联系电话</label>
+                                <input type="tel" name="phone" placeholder="请输入您的电话" required pattern="[0-9]{11}" title="请输入11位手机号码">
+                            </div>
+                            <div class="form-group">
+                                <label>留言内容</label>
+                                <textarea name="message" placeholder="请输入您想咨询的内容..." required></textarea>
+                            </div>
+                            <button type="submit" class="form-submit" id="formSubmitBtn">提交咨询</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                    <img src="website_assets/logo.jpg" alt="航纪源科技" style="height: 56px; width: 56px; border-radius: 10px;">
+                    <span class="brand-name" style="font-size: 22px; color: #fff; display: block;">航纪源科技有限公司</span>
+                </div>
+                <p>航纪源科技有限公司是一家专注于无人机技术应用与服务的科技企业，致力于为农业现代化和行业发展提供创新解决方案。</p>
+                <div class="footer-social">
+                    <a href="https://wa.me/8615625259812" target="_blank" rel="noopener" title="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@AEROERAFPV" target="_blank" rel="noopener" title="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/aeroera_fpv" target="_blank" rel="noopener" title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>业务导航</h4>
+                <ul>
+                    <li><a href="#plant-protection" data-page="plant-protection">植保机业务</a></li>
+                    <li><a href="#fpv" data-page="fpv">FPV整机</a></li>
+                    <li><a href="#fpv-parts" data-page="fpv-parts">FPV零部件</a></li>
+                    <li><a href="#solution" data-page="solution">智慧云航</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>产品分类</h4>
+                <ul>
+                    <li><a href="javascript:void(0)">大疆T100S</a></li>
+                    <li><a href="javascript:void(0)">ARC RTF整机</a></li>
+                    <li><a href="javascript:void(0)">BX 飞控/电调</a></li>
+                    <li><a href="javascript:void(0)">AI Sky Platform</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>联系方式</h4>
+                <ul>
+                    <li><a href="javascript:void(0)" class="copyable" onclick="copyToClipboard('+8615625259812')">手机/WhatsApp：+86 15625259812</a></li>
+                    <li><a href="javascript:void(0)" class="copyable" onclick="copyToClipboard('amonyyang@gmail.com')">邮箱：amonyyang@gmail.com</a></li>
+                    <li><a href="https://www.aero-era.cn" target="_blank" rel="noopener">官网：www.aero-era.cn</a></li>
+                    <li><a href="javascript:void(0)">地址：广州市白云区</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 航纪源科技有限公司 版权所有</span>
+            <span>技术支持：航纪源科技</span>
+        </div>
+    </footer>
+
+    <!-- Floating Contact / QR Widget -->
+    <div class="floating-contact" id="floatingContact">
+        <button class="floating-toggle" onclick="toggleFloatingContact()" aria-label="联系与关注">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+        </button>
+        <div class="floating-panel" id="floatingPanel">
+            <div class="floating-header">
+                <span>扫码关注 / 联系</span>
+                <button class="floating-close" onclick="toggleFloatingContact()" aria-label="关闭">×</button>
+            </div>
+            <div class="floating-qr-list">
+                <a href="https://wa.me/8615625259812" target="_blank" rel="noopener" class="floating-qr-item" title="WhatsApp">
+                    <img src="website_assets/qr-whatsapp.png" alt="WhatsApp">
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://www.youtube.com/@AEROERAFPV" target="_blank" rel="noopener" class="floating-qr-item" title="YouTube">
+                    <img src="website_assets/qr-youtube.png" alt="YouTube">
+                    <span>YouTube</span>
+                </a>
+                <a href="https://www.instagram.com/aeroera_fpv" target="_blank" rel="noopener" class="floating-qr-item" title="Instagram">
+                    <img src="website_assets/qr-instagram.png" alt="Instagram">
+                    <span>Instagram</span>
+                </a>
+            </div>
+            <div class="floating-actions">
+                <button class="floating-action-btn" onclick="copyToClipboard('+8615625259812')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    复制电话
+                </button>
+                <button class="floating-action-btn" onclick="copyToClipboard('amonyyang@gmail.com')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1 .9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    复制邮箱
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js?v=7"></script>
+    <script src="_lang-inline.js?v=1"></script>
+</body>
+</html>

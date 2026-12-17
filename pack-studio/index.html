@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="包装设计图稿、盒型与纸材的实时三维预览。">
+<meta name="color-scheme" content="dark">
+<title>包装打样台 · Pack Studio</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio.css">
+<script src="vendor/clipper.js" defer></script>
+<script src="structures.js" defer></script>
+<script src="render.js" defer></script>
+<script src="dieline.js" defer></script>
+<script src="design-files.js" defer></script>
+<script src="artwork.js" defer></script>
+<script src="studio.js" defer></script>
+<script src="artwork-ui.js" defer></script>
+<script src="factory-dxf.js" defer></script>
+<script src="structure-ui.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2.7 8.2 4.6v9.4L12 21.3l-8.2-4.6V7.3L12 2.7Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9M8 5l8 4.6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M5 15v5h14v-5"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4.5 10a7.7 7.7 0 1 1 .8 6.2M4.5 4.8V10h5.2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m4 16 4.6-4.7 3.3 3.3 2.8-2.7 5.1 5.1"/><circle cx="15.5" cy="8.6" r="1.2"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-34 12 12)"/><circle cx="12" cy="12" r="6.1"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5M12 15v2"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16m5.4-16v16M4 9.3h16M4 14.7h16"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.65 2.65 0 1 1 4 2.3c-.95.55-1.4 1.17-1.4 2.25m0 3.1h.01"/></symbol>
+</svg>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="Pack Studio 工作台"><img src="mark.svg" width="36" height="36" alt=""><b>PACK<span>STUDIO</span></b></a>
+    <div class="top-actions">
+      <span class="privacy"><svg class="icon"><use href="#lock"/></svg> 图稿仅在当前浏览器处理</span>
+      <button id="export" class="button primary" type="button"><svg class="icon"><use href="#download"/></svg> 导出文件</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>包装打样台</h1><p>导入设计图稿，在三维模型上检查盒型、贴图与纸材效果。</p></div>
+    <div class="intro-actions"><button id="project" class="button secondary" type="button">项目文件</button><button id="help" class="button secondary" type="button"><svg class="icon"><use href="#help-icon"/></svg> 使用说明</button></div>
+  </div>
+  <div class="workbench">
+    <section class="panel preview" aria-labelledby="preview-title">
+      <header class="panel-bar">
+        <h2 id="preview-title" class="sr-only">包装画布</h2>
+        <div class="work-modes" role="group" aria-label="工作视图"><button type="button" data-work="3d" aria-pressed="true">立体预览</button><button type="button" data-work="2d" aria-pressed="false">平面编辑</button><button type="button" data-work="die" aria-pressed="false">刀线结构</button></div>
+        <div class="views" id="view-controls" role="group" aria-label="观察视角">
+          <button type="button" data-view="perspective" aria-pressed="true">透视</button><button type="button" data-view="front" aria-pressed="false">正面</button><button type="button" data-view="top" aria-pressed="false">顶面</button>
+        </div>
+      </header>
+      <div id="stage" class="stage" tabindex="0" aria-label="三维模型，拖动或用方向键旋转，滚轮或加减键缩放">
+        <button id="spin" type="button" class="live" aria-pressed="false"><i></i><span>自动旋转</span></button>
+        <canvas id="model" aria-label="包装盒三维效果"></canvas>
+        <label class="opening-control" id="opening-control" hidden>连盖角度 <input id="lid-opening" type="range" min="0" max="110" step="1" value="0"><output id="opening-value">0°</output></label>
+        <p id="render-error" class="render-error" hidden>当前浏览器无法启动画布预览。</p>
+        <div class="stage-tools" role="group" aria-label="缩放和复位">
+          <button class="icon-button" type="button" id="zoom-out" aria-label="缩小"><svg class="icon"><use href="#minus"/></svg></button>
+          <output id="zoom-value">100%</output>
+          <button class="icon-button" type="button" id="zoom-in" aria-label="放大"><svg class="icon"><use href="#plus"/></svg></button>
+          <span></span>
+          <button class="icon-button" type="button" id="reset-view" aria-label="复位视角"><svg class="icon"><use href="#reset"/></svg></button>
+        </div>
+      </div>
+      <section id="flat-stage" class="stage flat-stage" aria-label="图稿编辑工作区" hidden>
+        <div class="flat-toolbar">
+          <div class="flat-tabs" role="group" aria-label="图稿编辑范围"><button type="button" class="text-button" id="edit-face-view" aria-pressed="true">当前盒面</button><button type="button" class="text-button" id="edit-net-view" aria-pressed="false">展开总览</button></div>
+          <label id="edit-face-label" class="select-shell editor-face-picker"><span class="sr-only">正在编辑的盒面</span><select id="edit-face-select"><option value="front">正面</option><option value="right">右面</option><option value="back">背面</option><option value="left">左面</option><option value="top">顶面</option><option value="bottom">底面</option></select><svg class="icon"><use href="#chevron"/></svg></label>
+          <button type="button" class="button secondary" id="flat-import"><svg class="icon"><use href="#upload"/></svg> 导入图稿</button>
+        </div>
+        <div class="flat-workspace">
+          <div id="flat-surface"><canvas id="flat" tabindex="0" aria-label="图稿编辑画布，可用方向键移动、加减键缩放、R 键旋转"></canvas></div>
+          <aside id="flat-proof" aria-label="同步查看立体盒面">
+            <strong>实时 3D</strong><canvas id="flat-model" aria-label="编辑中的包装效果"></canvas>
+            <button type="button" class="text-button" id="proof-angle" aria-label="切换三维预览方向">换个角度</button>
+          </aside>
+        </div>
+        <div class="flat-footer">
+          <p id="flat-guide">拖图移动 · 四角缩放 · 上方手柄旋转</p>
+          <div id="flat-transform" role="group" aria-label="图稿快捷变换">
+            <button type="button" class="text-button" id="art-fit">适合盒面</button>
+            <button type="button" class="text-button" id="art-fill">填满盒面</button>
+            <button type="button" class="text-button" id="art-rotate">旋转 90°</button>
+            <button type="button" class="text-button" id="art-reset">复位</button>
+          </div>
+        </div>
+      </section>
+      <section id="die-stage" class="stage die-stage" aria-label="刀线结构预览" hidden>
+        <div class="die-toolbar"><strong id="die-title">刀线结构</strong><span id="die-size"></span><button id="die-fit" type="button" class="text-button">适应画面</button><button id="die-zoom" type="button" class="text-button">放大</button><button id="open-factory" type="button" class="text-button">查看印厂 DXF</button></div>
+        <div id="die-scroll" class="die-scroll"><div id="die-preview"></div></div>
+        <div class="die-legend"><span><i class="cut"></i>裁切</span><span><i class="crease"></i>压痕</span><span><i class="bleed"></i>外围出血</span></div>
+      </section>
+      <footer class="preview-footer">
+        <div class="preview-meta"><span id="project-label">示例图稿</span><span id="dimensions">85 × 50 × 150 mm</span></div>
+        <span class="gesture"><svg class="icon"><use href="#orbit"/></svg> 拖动旋转 · 滚轮缩放</span>
+      </footer>
+    </section>
+    <aside class="panel inspector" aria-labelledby="settings-title">
+      <header class="panel-bar">
+        <h2 id="settings-title"><svg class="icon"><use href="#sliders"/></svg> 打样设置</h2>
+        <button id="reset-project" class="text-button" type="button">恢复示例</button>
+      </header>
+      <section class="setting">
+        <div class="setting-title"><h3 id="shape-title">包装结构</h3><span>宽 × 深 × 高</span></div>
+        <button id="open-catalog" class="catalog-button" type="button"><span id="shape-name">反向插舌盒</span><span>选择盒型 <svg class="icon"><use href="#chevron"/></svg></span></button>
+        <p id="shape-note" class="structure-note"></p>
+        <div class="fields dimensions">
+          <label>宽 <input id="dim-w" type="number" min="10" max="600" step="0.1" inputmode="decimal"></label>
+          <label>深 <input id="dim-d" type="number" min="10" max="600" step="0.1" inputmode="decimal"></label>
+          <label>高 <input id="dim-h" type="number" min="10" max="600" step="0.1" inputmode="decimal"></label>
+        </div>
+        <details id="structure-settings" class="face-editor">
+          <summary>刀线参数与尺寸基准</summary>
+          <label class="full-field structure-field">输入尺寸基准<select id="structure-basis"><option value="score">制造尺寸（压线中心距）</option><option value="inner">内尺寸</option><option value="outer">外尺寸</option></select></label>
+          <div id="structure-fields"></div>
+          <p id="structure-calibration" class="structure-note"></p>
+          <p id="structure-status" class="structure-note" role="status"></p>
+        </details>
+      </section>
+      <section class="setting">
+        <div class="setting-title"><h3 id="material-title">表面材质</h3></div>
+        <div class="options" role="group" aria-labelledby="material-title">
+          <button type="button" class="material choice" data-material="matte" aria-pressed="true"><span class="swatch matte"></span>哑面卡纸</button>
+          <button type="button" class="material choice" data-material="gloss" aria-pressed="false"><span class="swatch gloss"></span>亮膜卡纸</button>
+          <button type="button" class="material choice" data-material="kraft" aria-pressed="false"><span class="swatch kraft"></span>原色牛皮</button>
+        </div>
+      </section>
+      <section class="setting artwork">
+        <div class="setting-title"><h3>图稿与图层</h3><button id="download-template" class="text-button accent" type="button"><svg class="icon"><use href="#grid"/></svg> 下载模板</button></div>
+        <div class="art-controls">
+          <label class="select-shell"><span class="sr-only">贴图方式</span><select id="art-mode"><option value="face">分面贴图</option><option value="net">六面模板</option></select><svg class="icon"><use href="#chevron"/></svg></label>
+          <label id="face-select" class="select-shell"><span class="sr-only">贴图面</span><select id="face"><option value="front">正面</option><option value="right">右面</option><option value="back">背面</option><option value="left">左面</option><option value="top">顶面</option><option value="bottom">底面</option></select><svg class="icon"><use href="#chevron"/></svg></label>
+          <span id="net-size" class="net-size" hidden></span>
+        </div>
+        <input id="file" type="file" accept=".psd,.psb,.ai,.pdf,.svg,.png,.jpg,.jpeg,.webp,application/pdf,image/svg+xml,image/png,image/jpeg,image/webp" hidden>
+        <button id="drop-zone" class="drop-zone" type="button">
+          <span class="upload-icon"><svg class="icon"><use href="#upload"/></svg></span>
+          <span><strong id="drop-title">选择或拖入图稿</strong><small>PSD / PSB / AI / PDF / SVG / PNG / JPG / WebP</small></span>
+        </button>
+        <div class="art-row">
+          <span class="file-name"><svg class="icon"><use href="#image"/></svg><span id="art-filename">AFTER HOURS · 示例图稿</span></span>
+          <button id="remove-art" class="icon-button" type="button" aria-label="移除贴图" hidden><svg class="icon"><use href="#close"/></svg></button>
+        </div>
+        <div id="art-list" class="art-list" role="group" aria-label="当前盒面图层" hidden></div>
+        <div id="art-order" class="art-order" role="group" aria-label="图层顺序" hidden><button id="art-up" type="button" class="text-button">上移一层</button><button id="art-down" type="button" class="text-button">下移一层</button></div>
+        <details id="face-editor" class="face-editor">
+          <summary>编辑当前盒面</summary>
+          <div class="fields colors">
+            <label>面纸底色 <input id="face-color" type="color"></label>
+            <label>文字颜色 <input id="text-color" type="color" value="#202020"></label>
+          </div>
+          <label class="full-field">文字 <input id="face-text" type="text" maxlength="90" placeholder="输入产品名称或说明"></label>
+          <div class="fields">
+            <label>文字 X% <input id="text-x" type="number" min="0" max="100" step="1"></label>
+            <label>文字 Y% <input id="text-y" type="number" min="0" max="100" step="1"></label>
+            <label>字号% <input id="text-size" type="number" min="3" max="45" step="1"></label>
+          </div>
+          <div id="art-fields" class="art-fields" hidden>
+            <label>图稿 X% <input id="art-x" type="number" min="-250" max="250" step=".1"></label>
+            <label>图稿 Y% <input id="art-y" type="number" min="-250" max="250" step=".1"></label>
+            <label>缩放% <input id="art-scale" type="number" min="5" max="800" step=".1"></label>
+            <label>旋转° <input id="art-angle" type="number" min="-180" max="180" step=".1"></label>
+          </div>
+          <button id="reset-face" class="text-button accent" type="button">重置面设置</button>
+        </details>
+        <p id="art-message" class="art-message" role="status" hidden></p>
+      </section>
+    </aside>
+  </div>
+  <footer class="workspace-footer"><span id="save-state" role="status">草稿保存在当前浏览器</span> · 尺寸单位 mm</footer>
+</main>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <header><h2 id="help-title">使用说明</h2><button id="close-help" class="icon-button" type="button" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></header>
+  <ol>
+    <li>选择包装结构和材质，查看基本轮廓与纸面效果。输入宽、深、高后可实时检查。</li>
+    <li>选择盒面后直接导入 PSD / PSB、PDF 兼容 AI、PDF、SVG 或图片。单面接受任意长宽比。Adobe 图稿会栅格化为整体图层；多个文件可分层叠放。</li>
+    <li>需要整版贴图时，使用「六面模板」模式。其他比例会自动等比居中，精确套位时请沿用下载模板比例。</li>
+    <li>拖动旋转、滚轮缩放，也可用平面编辑选择盒面。导出支持 4K PNG、六面图稿和各盒型的 1:1 刀线。输入内尺寸或外尺寸时，填写从工厂刀模或实物白样测得的补偿；批量上机使用印厂确认的文件。</li>
+  </ol>
+</dialog>
+<dialog id="pdf-page-dialog" aria-labelledby="pdf-page-title">
+  <form method="dialog">
+    <header><h2 id="pdf-page-title">选择导入页</h2></header>
+    <p class="structure-note" id="pdf-page-count"></p>
+    <label class="full-field">页码 / 画板 <input id="pdf-page" type="number" min="1" step="1" value="1" required></label>
+    <div class="dialog-actions"><button class="button primary" value="import">导入该页</button><button class="button secondary" value="cancel" formnovalidate>取消</button></div>
+  </form>
+</dialog>
+<dialog id="factory-dialog" aria-labelledby="factory-title">
+  <header><h2 id="factory-title">印厂 DXF 校对</h2><button class="icon-button" type="button" data-close="factory-dialog" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></header>
+  <p class="structure-note">查看印厂提供的 ASCII DXF。预览支持直线、圆弧、圆和轻量多段线；原件可原样下载。</p>
+  <div class="dialog-actions"><button id="pick-factory" type="button" class="button primary">打开 DXF</button><button id="download-factory" type="button" class="button secondary" disabled>下载原件</button></div>
+  <input id="factory-file" type="file" accept=".dxf" hidden>
+  <p id="factory-info" class="structure-note" role="status"></p>
+  <div id="factory-preview" hidden></div>
+</dialog>
+<dialog id="catalog-dialog" aria-labelledby="catalog-title">
+  <header><h2 id="catalog-title">盒型库</h2><button class="icon-button" type="button" data-close="catalog-dialog" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></header>
+  <div class="catalog-filters"><input id="catalog-search" type="search" aria-label="搜索盒型" placeholder="搜反插盒、瓦楞箱、天地盖…"><select id="catalog-family" aria-label="盒型分类"><option value="">全部分类</option><option>卡纸折盒</option><option>瓦楞箱</option><option>托盘与礼盒</option></select></div>
+  <div id="catalog-list" class="catalog-list"></div>
+</dialog>
+<dialog id="export-dialog" aria-labelledby="export-title">
+  <header><h2 id="export-title">导出文件</h2><button class="icon-button" type="button" data-close="export-dialog" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></header>
+  <div class="export-options">
+    <div class="fields">
+      <label>PNG 尺寸 <select id="resolution"><option value="4096">4096 × 2304</option><option value="2048">2048 × 1152</option><option value="1280">1280 × 720</option></select></label>
+      <label>图片背景 <select id="background"><option value="studio">深色摄影棚</option><option value="light">浅灰摄影棚</option><option value="transparent">透明</option></select></label>
+    </div>
+    <div class="dialog-actions"><button id="save-render" class="button primary" type="button">下载高清 PNG</button><button id="save-film" class="button secondary" type="button">下载旋转 WebM</button></div>
+    <h3>平面与结构</h3>
+    <div class="dialog-actions">
+      <button id="save-flat" class="button secondary" type="button">图稿展开 PNG</button>
+      <button id="save-svg" class="button secondary" type="button">结构 SVG</button>
+      <button id="save-pdf" class="button secondary" type="button">结构 PDF</button>
+      <button id="save-dxf" class="button secondary" type="button">结构 DXF</button>
+    </div>
+    <p id="dieline-note">结构文件按 1:1 输出。SVG/PDF 包含外围出血参考，DXF 仅包含裁切与压痕。</p>
+    <p class="dialog-status" role="status" hidden></p>
+  </div>
+</dialog>
+<dialog id="project-dialog" aria-labelledby="project-title">
+  <header><h2 id="project-title">项目文件</h2><button class="icon-button" type="button" data-close="project-dialog" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></header>
+  <p>项目文件包含尺寸、盒面设计及图稿，可在另一台电脑继续编辑。</p>
+  <div class="dialog-actions"><button id="save-project" class="button primary" type="button">下载项目 JSON</button><button id="open-project" class="button secondary" type="button">打开项目 JSON</button><button id="blank-project" class="button secondary" type="button">清空当前图稿</button></div>
+  <p class="dialog-status" role="status" hidden></p>
+  <input id="project-file" type="file" accept=".json,application/json" hidden>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
