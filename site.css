@@ -1943,3 +1943,8 @@ body,.proof p,.letter>p,.orbit small,small,.admin label,.admin input,.admin text
 .album-index{display:block;text-align:center;text-decoration:underline;text-underline-offset:6px;margin:16px auto;position:relative;z-index:2}
 .zoom h2{text-wrap:balance}
 html{overflow-x:clip}
+
+.reels .vertical img{object-fit:contain;background:#122432}
+.film-player{width:100%;min-width:0;text-align:center}
+.film-player .quality{margin:10px auto 0;text-decoration:underline;text-underline-offset:4px;color:var(--ink);font-size:15px}
+@media(max-width:670px){.reels .vertical img{max-height:42svh;aspect-ratio:1}}
